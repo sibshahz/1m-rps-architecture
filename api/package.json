@@ -1,0 +1,15 @@
+{
+  "name": "rps-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "High-throughput Fastify API for 1M RPS Architecture Lab",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "fastify": "^5.2.1",
+    "ioredis": "^5.4.2",
+    "prom-client": "^15.1.3"
+  }
+}

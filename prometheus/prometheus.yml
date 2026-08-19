@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 2s
+  evaluation_interval: 2s
+
+scrape_configs:
+  # HAProxy Load Balancer Ingress & Backend Stats
+  - job_name: "haproxy"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["haproxy:8404"]
+
+  # Fastify API Nodes (Discovered dynamically via Docker DNS)
+  - job_name: "api-dns-discovery"
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names:
+          - "api"
+        type: "A"
+        port: 3000
+        refresh_interval: 2s
+
+  # Static API target fallback
+  - job_name: "api"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:3000"]
+
+  # Prometheus self-monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["prometheus:9090"]

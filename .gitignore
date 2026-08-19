@@ -1,0 +1,13 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test artifacts and summaries
+k6/scripts/*.json
+*.log
+.DS_Store
+
+# Benchmark outputs
+# benchmark_results.md
